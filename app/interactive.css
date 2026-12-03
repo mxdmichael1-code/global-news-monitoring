@@ -1,0 +1,19 @@
+/*
+ * Shared interaction and accessibility affordances.
+ * 这里统一管理 hover、keyboard focus、disabled 状态以及地图可点击区域，
+ * ensuring every control communicates whether it can currently be used.
+ */
+button:not(:disabled){cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:not(:disabled):hover{outline:1px solid #2c6d7d;outline-offset:-1px}
+button:focus-visible{outline:2px solid #62d9ef!important;outline-offset:2px;box-shadow:0 0 0 3px #0b1d25,0 0 16px #33c6e866}
+.governance-link{color:inherit;text-decoration:none;cursor:pointer}
+.governance-link:hover{outline:1px solid #2c6d7d;outline-offset:-1px;color:#62d9ef}
+.governance-link:focus-visible{outline:2px solid #62d9ef!important;outline-offset:2px;box-shadow:0 0 0 3px #0b1d25,0 0 16px #33c6e866}
+.breadcrumb .current{font:8px var(--font-geist-mono);color:#d9f3f8;padding:0 4px}
+.small-country-dot{pointer-events:none}
+.small-country-hit:focus-visible{fill:#33c6e822;stroke:#a9effb;stroke-width:1.5;outline:none}
+.small-country-hit:focus-visible~.small-country-dot{fill:#f0ae63;stroke:#ffe0b0;r:5px}
+.continent-marker .continent-hit{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer}
+.continent-marker .continent-hit:focus-visible{fill:#33c6e822;stroke:#a9effb;stroke-width:1.2;outline:none}
+.continent-marker circle:not(.continent-hit),.continent-marker text{pointer-events:none}

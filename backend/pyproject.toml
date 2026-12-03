@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "global-source-intelligence"
+version = "0.1.0"
+description = "Compliant source discovery, qualification, and retrieval strategy service"
+requires-python = ">=3.9"
+dependencies = [
+  "aiosqlite>=0.20,<1",
+  "asyncpg>=0.29,<1",
+  "beautifulsoup4>=4.12,<5",
+  "fastapi>=0.115,<1",
+  "feedparser>=6.0,<7",
+  "httpx>=0.27,<1",
+  "pydantic-settings>=2.2,<3",
+  "sqlalchemy[asyncio]>=2.0,<3",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "pytest-asyncio>=0.23,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
